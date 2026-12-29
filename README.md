@@ -42,3 +42,7 @@ vsim -c -onfinish stop traffic_tb -do "run -all;quit -f"
 ```
 
 10.5b 已核对 500 个状态，checks.log 有结束标记且无 TB_ERROR。退出时另有 FileWatch 清理提示。未做 Proteus 联调、硬件实测或 FPGA 时序签核。
+
+## 50 秒相位检查与故障注入
+
+解压后打开 [audit.html](audit.html)。从南北方向开始，每秒输入一个低有效的 P3 低六位十六进制值。预设故障覆盖双绿、提前换向和漏闪。运行 `node test-audit.cjs` 检查参考周期并逐秒替换成其他 63 种端口状态。仅比对课程约定，不检查秒内毛刺或实际道路安全性。

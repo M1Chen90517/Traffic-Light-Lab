@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>交通灯时序实验室</title>
 <style>body{background:#101924;color:#edf2ff;font:18px system-ui;text-align:center;margin:6vh auto;max-width:720px}section{display:flex;justify-content:center;gap:12%}article{padding:20px 28px;background:#1c2b3b;border-radius:18px}i{display:block;width:65px;height:65px;border-radius:50%;background:currentColor;opacity:.09;margin:15px auto}i.on{opacity:1;box-shadow:0 0 24px currentColor}i:nth-of-type(1){color:#ff5055}i:nth-of-type(2){color:#ffca46}i:nth-of-type(3){color:#30e8ae}b{font:44px monospace}button{border:0;border-radius:9px;background:#a3e0ff;font:inherit;padding:10px;margin:5px}input{width:80%;accent-color:#30e8ae}small{color:#a3e0ff}</style>
-<small>8051　 /　 TIMER 0</small><h1>路口时序实验室</h1>
+<small>8051　 /　 TIMER 0</small><h1>路口时序实验室</h1><p><a style="color:#63c5ba;background:#102535;padding:6px 12px;border-radius:6px;display:inline-block" href="audit.html">50 秒相位检查与故障注入 →</a></p>
 <section><article>南北<i></i><i></i><i></i><b></b></article><article>东西<i></i><i></i><i></i><b></b></article></section>
 <p id="caption"></p><input type="range" min="0" max="49" aria-label="周期位置">
 <p><button id="play">暂停</button><button id="step">下一秒</button><button id="edge">跳至绿闪</button><button id="reset">重置</button></p>
@@ -30,4 +30,3 @@ $('#reset').onclick=()=>seek(0);
 $('#play').onclick=()=>{run=!run;draw()};
 setInterval(()=>{if(run){t=(t+1)%50;draw()}},1000);draw();
 </script></html>
-

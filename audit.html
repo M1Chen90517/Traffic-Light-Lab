@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>路口时序检查</title><style>body{max-width:820px;background:#102233;color:#ebf7ff;margin:5vh auto;padding:0 5%;font:16px/1.7 system-ui}a,output{color:#7ce8d1}textarea,button{padding:10px;border-radius:8px;font:inherit;background:#213851;color:white;border:1px solid #58738d}textarea{box-sizing:border-box;width:100%;font:17px/1.9 monospace}button{margin:6px 4px 14px 0;cursor:pointer}pre{white-space:pre-wrap;color:#ffc688}</style>
+<a href="index.html">返回时序台</a><h1>50 秒灯色检查</h1>
+<p>从南北绿灯开始，每秒输入一个 P3 低六位十六进制值，0 表示点亮。每行 10 秒，第一项为第 0 秒。仅用于课程模型检查。</p>
+<button id="normal">标准周期</button><button id="green">注入双绿</button><button id="yellow">提前换向</button><button id="blink">漏掉绿闪</button>
+<textarea rows="6" id="samples" aria-label="六位端口采样"></textarea>
+<output id="summary"></output><pre id="report"></pre>
+<p>低三位从低到高为南北绿、黄、红，高三位对应东西方向。程序检查对向红灯、同向互斥和每个灯色的预期时刻，包括末尾三秒黄灯。输入起点错位也会报错。</p>
+<script src="audit.js"></script><script>
+const by=id=>document.getElementById(id);
+function check(){
+ by('report').textContent='';
+ try{
+  const values=by('samples').value.trim().split(/\s+/);
+  if(values.some(x=>!/^[0-3]?[0-9a-f]$/i.test(x)))throw Error('只接受 00 到 3F，空白分隔');
+  const issues=audit(values.map(x=>parseInt(x,16)));
+  by('summary').textContent=issues.length?'发现 '+new Set(issues.map(i=>i.t)).size+' 个异常时刻':'50 个采样点均符合课程时序';
+  by('report').textContent=issues.map(i=>'第 '+i.t+' 秒 · '+values[i.t]+' · '+i.message).join('\n');
+ }catch(e){by('summary').textContent=e.message}
+}
+function preset(t,v){
+ const data=['1E '.repeat(17)+'1F 1E 1F 1E 1F 1D 1D 1D','33 '.repeat(17)+'3B 33 3B 33 3B 2B 2B 2B'].join(' ').split(' ');
+ if(t!==null)data[t]=v;
+ by('samples').value=data.map((x,i)=>(i&&i%10===0?'\n':'')+x).join(' ');check();
+}
+by('samples').oninput=check;by('normal').onclick=()=>preset(null);
+by('green').onclick=()=>preset(4,'36');by('yellow').onclick=()=>preset(24,'33');by('blink').onclick=()=>preset(17,'1E');preset(null);
+</script></html>
